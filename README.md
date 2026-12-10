@@ -1,0 +1,40 @@
+# graphmate
+
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
+graphmate is a companion to the graph libraries: [LangGraph](https://github.com/langchain-ai/langgraph), Haystack and friends. You write your automation as plain Python — the way you already do — and the graph lives in the code, where you can see it, run it and share it. Or you design the flow on a canvas and the code writes itself. **It is the same file, both views are always true.**
+
+A flow is a Python file. Functions are nodes, calls are edges, an `if` is a branch, and the layout of the picture is kept in one block at the bottom that is safe to delete. Run it with nothing installed (the core is pure standard library), or send it to LangGraph when you want a graph engine's features.
+
+```python
+from graphmate import flow, agent
+
+@agent(model="gpt-4o-mini", knowledge=my_store)   # knowledge attaches here
+def classify(ticket: dict) -> str:
+    """Classify the ticket's severity. Past cases are provided."""
+
+@flow(name="triage")
+def triage(ticket: dict) -> dict:
+    data    = fetch_ticket(ticket)      # code node: a plain function
+    verdict = classify(data)            # agent node
+    # @branches: urgent -> notify, else -> archive
+    if verdict.startswith("urgent"):
+        notify(data, verdict)
+    else:
+        archive(data)
+    return {"escalated": verdict.startswith("urgent")}
+```
+
+Open that file in [Circuitry Studio](https://www.circuitry.dev) and the canvas appears, in the positions the author laid out. Edit the canvas, the code updates. Edit the code, the canvas follows. Nothing is generated behind your back and nothing is ever lost: the canvas *patches*, it never rewrites.
+
+Already have LangGraph code? Open it and the graph displays, read-only or fully co-editable — your builder calls stay yours.
+
+graphmate is a sibling of [Pyctures](https://github.com/johnwylie70/pyctures) and [synths](https://github.com/johnwylie70/synths-py), designed for projects made in Circuitry Studio.
+
+## Status
+
+Planning. The design lives in Circuitry's plan: grammar, no-loss round trip, execution, adapters, environments. This README and the docs grow with the code — they are written together, from one source, so they never drift.
+
+## Licence
+
+MIT.

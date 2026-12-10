@@ -31,6 +31,22 @@ Already have LangGraph code? Open it and the graph displays, read-only or fully 
 
 graphmate is a sibling of [Pyctures](https://github.com/johnwylie70/pyctures) and [synths](https://github.com/johnwylie70/synths-py), designed for projects made in Circuitry Studio.
 
+## Outside Circuitry
+
+graphmate needs no editor. The decorators are real runtime objects: `@flow`
+registers with the runner, `@agent` attaches its config, and
+
+```
+python triage_flow.py        # or: graphmate run triage_flow.py
+```
+
+executes the flow — attached `knowledge=`/`data=` stores still inject their
+context automatically, UI nodes fall back to terminal prompts, and `to_langgraph()`
+compiles to a StateGraph if you want a graph engine's features. The LAYOUT
+block is inert data without a canvas. The core is pure standard library, so the
+file runs anywhere Python runs: servers, laptops, Pyodide, phones — with the
+extras it actually uses, and nothing else.
+
 ## Status
 
 Planning. The design lives in Circuitry's plan: grammar, no-loss round trip, execution, adapters, environments. This README and the docs grow with the code — they are written together, from one source, so they never drift.

@@ -31,6 +31,22 @@ Already have LangGraph code? Open it and the graph displays, read-only or fully 
 
 graphmate is a sibling of [Pyctures](https://github.com/johnwylie70/pyctures) and [synths](https://github.com/johnwylie70/synths-py), designed for projects made in Circuitry Studio.
 
+## Sharing a file with Prefect, LangChain or CrewAI?
+
+Their decorators use the same friendly names (`@flow` is Prefect's, `@tool` is
+LangChain's). graphmate never confuses them — it reads which import each
+decorator came from. In a file that uses both, import with a namespace or an
+alias and everything coexists:
+
+```python
+import graphmate as gm
+
+@gm.flow
+def triage(ticket: dict) -> dict: ...
+```
+
+Standalone flow files can keep the short form: `from graphmate import flow, agent`.
+
 ## Outside Circuitry
 
 graphmate needs no editor. The decorators are real runtime objects: `@flow`
